@@ -319,3 +319,59 @@ def Jugar_Ronda(saldo):
     return saldo + ganancia
 # Fin Jugar_Ronda
 
+
+# Función Blackjack
+# Juego principal de blackjack (varias rondas)
+# Parámetro formal saldo Saldo al entrar a la mesa
+# Retorna el saldo al salir de la mesa
+def Blackjack(saldo):
+    print()
+    print(LINEA_DOBLE)
+    print(f"{'BLACKJACK':^44}")
+    print(LINEA_DOBLE)
+    print("  Acércate a 21 sin pasarte. El blackjack paga 3 a 2.")
+    print("  El crupier se planta con 17 o más.")
+    seguir = "S"
+    while saldo >= 1 and seguir == "S":
+        saldo = Jugar_Ronda(saldo)
+        if saldo >= 1:
+            seguir = input("\n¿Otra ronda? (S/N) : ").upper()
+    if saldo < 1:
+        print("\nTe has quedado sin saldo para apostar.")
+    return saldo
+# Fin Blackjack
+
+
+# ============================================================
+# OTROS JUEGOS (pendientes)
+# ============================================================
+
+def Ruleta(saldo):
+    print()
+    print("Ruleta: próximamente...")
+    return saldo
+
+
+def Tragaperras(saldo):
+    print()
+    print("Tragaperras: próximamente...")
+    return saldo
+
+
+# ============================================================
+# PROGRAMA PRINCIPAL
+# ============================================================
+# Inicio
+Mostrar_Bienvenida()
+nombre = Pedir_Nombre()
+while opcion != 0:
+    Mostrar_Lobby(nombre, saldo)
+    opcion = Ingresa_Opcion()
+    if opcion == 1:
+        saldo = Blackjack(saldo)
+    if opcion == 2:
+        saldo = Ruleta(saldo)
+    if opcion == 3:
+        saldo = Tragaperras(saldo)
+Mostrar_Despedida(nombre, saldo)
+# Fin
