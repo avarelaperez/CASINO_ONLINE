@@ -1,7 +1,7 @@
 # Norma 1
 # Programa casino_virtual
 # Casino virtual con tres juegos: Blackjack, Ruleta y Tragaperras
-# Realizado por: <grupo: Gonzalo Jaspe, Gonzalo Iglesias, Mateo Rocha, Pablo García y Älvaro Varela>
+# Realizado por: Gonzalo Jaspe, Gonzalo Iglesias, Mateo Rocha, Pablo García y Álvaro Varela
 # Código de uso académico
 # Fecha: 2026/11/04
 
@@ -9,7 +9,7 @@
 # Bibliotecas
 import random
 
-# Definiciones 
+# Definiciones
 # Constantes
 NOMBRE_CASINO = "CASINO VIRTUAL"
 SALDO_INICIAL = 1000.0
@@ -24,60 +24,69 @@ OBJETIVO = 21           # Valor máximo permitido en una mano
 PLANTE_CRUPIER = 17     # El crupier pide carta mientras tenga menos de 17
 PAGO_BLACKJACK = 1.5    # El blackjack natural paga 3 a 2
 
-# Declaraciones
+# Variables
 nombre = ""
 saldo = SALDO_INICIAL
 opcion = -1
-# Variables
-nombre = ""                
-saldo  = SALDO_INICIAL     
-opcion = -1               
 
 # Definiciones de Funciones y Procedimientos
 
-def Rango(n,li,lf):
-    if ((n>=li) and (n<=lf)):
+# Función Rango
+# Verifica si un valor está dentro de un rango
+# Parámetro formal n Número a verificar
+# Parámetro formal li Límite inferior
+# Parámetro formal lf Límite superior
+def Rango(n, li, lf):
+    if ((n >= li) and (n <= lf)):
         return True
     else:
         return False
 # Fin_Rango
 
-# Función Ingresa_Opcion
 
+# Función Ingresa_Opcion
+# Pide una opción del lobby hasta que sea válida
+# Retorna una opción válida
 def Ingresa_Opcion():
-   
     texto = input(f"Elige una opción [0-{OPCION_MAXIMA}] : ")
-    while not (texto.isdigit() and Rango(int(texto),0,OPCION_MAXIMA)):
+    while not (texto.isdigit() and Rango(int(texto), 0, OPCION_MAXIMA)):
         print("Opción incorrecta")
         texto = input(f"Elige una opción [0-{OPCION_MAXIMA}] : ")
     return int(texto)
+# Fin Ingresa_Opcion
 
 
-# Función Pedirac_Nombree
-
+# Función Pedir_Nombre
+# Pide el nombre del jugador (no puede estar vacío)
+# Retorna el nombre
 def Pedir_Nombre():
     nom = input("¿Cómo te llamas? : ")
     while nom == "":
         print("El nombre no puede estar vacío")
         nom = input("¿Cómo te llamas? : ")
     return nom
+# Fin Pedir_Nombre
+
 
 # Procedimiento Mostrar_Cabecera
-
 def Mostrar_Cabecera():
     print(LINEA_DOBLE)
     print(f"{NOMBRE_CASINO:^44}")
     print(LINEA_DOBLE)
+# Fin Mostrar_Cabecera
 
-#  Mostrar_Bienvenida
 
+# Procedimiento Mostrar_Bienvenida
 def Mostrar_Bienvenida():
     Mostrar_Cabecera()
     print(f"¡Bienvenido! Empiezas con {SALDO_INICIAL:.2f} € de saldo.")
+# Fin Mostrar_Bienvenida
+
 
 # Procedimiento Mostrar_Lobby
-
-def Mostrar_Lobby(nombre,saldo):
+# Parámetro formal nombre Nombre del jugador
+# Parámetro formal saldo Saldo actual
+def Mostrar_Lobby(nombre, saldo):
     print()
     Mostrar_Cabecera()
     print(f"  Jugador : {nombre}")
@@ -89,53 +98,26 @@ def Mostrar_Lobby(nombre,saldo):
     print("    3. Tragaperras")
     print("    0. Salir del casino")
     print(LINEA_DOBLE)
+# Fin Mostrar_Lobby
 
-#  Mostrar_Despedida
 
-def Mostrar_Despedida(nombre,saldo):
+# Procedimiento Mostrar_Despedida
+# Parámetro formal nombre Nombre del jugador
+# Parámetro formal saldo Saldo final
+def Mostrar_Despedida(nombre, saldo):
     print()
     print(LINEA_DOBLE)
     print(f"  ¡Hasta pronto, {nombre}!")
     print(f"  Te vas con {saldo:.2f} €")
     print(LINEA_DOBLE)
+# Fin Mostrar_Despedida
 
-# Función Blackjack
 
-def Blackjack(saldo):
-    print()
-    print("Blackjack: próximamente...")
-    return saldo
+# ============================================================
+# BLACKJACK
+# ============================================================
 
-# Función Ruleta
-
-def Ruleta(saldo):
-    print()
-    print("Ruleta: próximamente...")
-    return saldo
-
-# Función Tragaperras
-
-def Tragaperras(saldo):
-    print()
-    print("Tragaperras: próximamente...")
-    return saldo
-
-# Norma 3
-# Inicio
-Mostrar_Bienvenida()
-nombre = Pedir_Nombre()
-while opcion != 0:
-    Mostrar_Lobby(nombre,saldo)
-    opcion = Ingresa_Opcion()
-    if opcion == 1:
-        saldo = Blackjack(saldo)
-    if opcion == 2:
-        saldo = Ruleta(saldo)
-    if opcion == 3:
-        saldo = Tragaperras(saldo)
-Mostrar_Despedida(nombre,saldo)
-# Fin
-
+# Función Crea_Baraja
 # Crea una baraja francesa de 52 cartas ya barajada
 # Retorna una lista de cartas (texto: rango + palo, ejemplo "A♠")
 def Crea_Baraja():
@@ -358,21 +340,23 @@ def Blackjack(saldo):
 # OTROS JUEGOS (pendientes)
 # ============================================================
 
+# Función Ruleta
 def Ruleta(saldo):
     print()
     print("Ruleta: próximamente...")
     return saldo
+# Fin Ruleta
 
 
+# Función Tragaperras
 def Tragaperras(saldo):
     print()
     print("Tragaperras: próximamente...")
     return saldo
+# Fin Tragaperras
 
 
-# ============================================================
-# PROGRAMA PRINCIPAL
-# ============================================================
+# Norma 3
 # Inicio
 Mostrar_Bienvenida()
 nombre = Pedir_Nombre()
