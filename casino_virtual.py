@@ -7,15 +7,9 @@
 
 # Norma 2
 # Bibliotecas
+import random
 
 # Definiciones 
-NOMBRE_CASINO = "CASINO VIRTUAL"
-SALDO_INICIAL = 1000.0  
-# aunq planteamos un sistema de ingreso de dinero real, o jugar con dinero falso.
-OPCION_MAXIMA = 3          
-LINEA_DOBLE  = "============================================"
-LINEA_SIMPLE = "--------------------------------------------"
-
 # Constantes
 NOMBRE_CASINO = "CASINO VIRTUAL"
 SALDO_INICIAL = 1000.0
