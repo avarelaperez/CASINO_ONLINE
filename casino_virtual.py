@@ -16,6 +16,24 @@ OPCION_MAXIMA = 3
 LINEA_DOBLE  = "============================================"
 LINEA_SIMPLE = "--------------------------------------------"
 
+# Constantes
+NOMBRE_CASINO = "CASINO VIRTUAL"
+SALDO_INICIAL = 1000.0
+OPCION_MAXIMA = 3
+LINEA_DOBLE = "============================================"
+LINEA_SIMPLE = "--------------------------------------------"
+
+# Constantes del Blackjack
+RANGOS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
+PALOS = ["♠", "♥", "♦", "♣"]
+OBJETIVO = 21           # Valor máximo permitido en una mano
+PLANTE_CRUPIER = 17     # El crupier pide carta mientras tenga menos de 17
+PAGO_BLACKJACK = 1.5    # El blackjack natural paga 3 a 2
+
+# Declaraciones
+nombre = ""
+saldo = SALDO_INICIAL
+opcion = -1
 # Variables
 nombre = ""                
 saldo  = SALDO_INICIAL     
