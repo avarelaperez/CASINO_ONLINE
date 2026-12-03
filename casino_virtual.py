@@ -465,3 +465,78 @@ def Tragaperras(saldo):
         print("\nTe has quedado sin saldo para apostar.")
     return saldo
 # Fin Tragaperras
+
+
+
+
+# ============================================================
+# RULETA
+# ============================================================
+
+# Función Color_Numero
+# Dice de qué color es un número de la ruleta
+# Parámetro formal numero Número entre 0 y 36
+# Retorna "VERDE", "ROJO" o "NEGRO"
+def Color_Numero(numero):
+    if numero == 0:
+        return "VERDE"
+    elif numero in ROJOS:
+        return "ROJO"
+    else:
+        return "NEGRO"
+# Fin Color_Numero
+
+
+# Función Pedir_Numero
+# Pide un número entero hasta que esté entre li y lf
+# Parámetro formal mensaje Texto que se muestra al pedirlo
+# Parámetro formal li Límite inferior
+# Parámetro formal lf Límite superior
+# Retorna el número válido
+def Pedir_Numero(mensaje, li, lf):
+    texto = input(f"{mensaje} [{li}-{lf}] : ")
+    while not (texto.isdigit() and Rango(int(texto), li, lf)):
+        print("Valor incorrecto")
+        texto = input(f"{mensaje} [{li}-{lf}] : ")
+    return int(texto)
+# Fin Pedir_Numero
+
+
+# Procedimiento Mostrar_Tipos_Ruleta
+def Mostrar_Tipos_Ruleta():
+    print(LINEA_SIMPLE)
+    print("  TIPOS DE APUESTA")
+    print("    1. Número (0-36)  -> paga 35 a 1")
+    print("    2. Rojo o negro   -> paga 1 a 1")
+    print("    3. Par o impar    -> paga 1 a 1")
+    print(LINEA_SIMPLE)
+# Fin Mostrar_Tipos_Ruleta
+
+
+# Función Calcula_Ganancia_Ruleta
+# Calcula lo que gana (+) o pierde (-) el jugador en la tirada
+# Parámetro formal tipo Tipo de apuesta (1, 2 o 3)
+# Parámetro formal eleccion Lo que ha elegido el jugador
+# Parámetro formal numero Número en el que cae la bola
+# Parámetro formal apuesta Cantidad apostada
+# Retorna la ganancia neta
+def Calcula_Ganancia_Ruleta(tipo, eleccion, numero, apuesta):
+    if tipo == 1:
+        if numero == eleccion:
+            return apuesta * PAGO_NUMERO
+        else:
+            return -apuesta
+    # Con el 0 pierden todas las apuestas de color y de par/impar
+    if numero == 0:
+        return -apuesta
+    if tipo == 2:
+        if (eleccion == 1 and Color_Numero(numero) == "ROJO") or (eleccion == 2 and Color_Numero(numero) == "NEGRO"):
+            return apuesta
+        else:
+            return -apuesta
+    # tipo == 3
+    if (eleccion == 1 and numero % 2 == 0) or (eleccion == 2 and numero % 2 == 1):
+        return apuesta
+    else:
+        return -apuesta
+# Fin Calcula_Ganancia_Ruleta
