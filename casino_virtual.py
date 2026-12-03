@@ -371,3 +371,97 @@ while opcion != 0:
         saldo = Tragaperras(saldo)
 Mostrar_Despedida(nombre, saldo)
 # Fin
+
+# ============================================================
+# TRAGAPERRAS
+# ============================================================
+
+# Función Girar_Rodillo
+# Elige al azar un símbolo de la lista SIMBOLOS
+# Retorna el símbolo
+def Girar_Rodillo():
+    posicion = random.randint(0, len(SIMBOLOS) - 1)
+    return SIMBOLOS[posicion]
+# Fin Girar_Rodillo
+
+
+# Función Premio_Simbolo
+# Dice cuántas veces la apuesta se gana con tres símbolos iguales
+# Parámetro formal simbolo Símbolo que ha salido tres veces
+# Retorna el multiplicador del premio
+def Premio_Simbolo(simbolo):
+    if simbolo == "CEREZA":
+        return 5
+    elif simbolo == "LIMON":
+        return 8
+    elif simbolo == "NARANJA":
+        return 10
+    elif simbolo == "CAMPANA":
+        return 15
+    else:   # "7"
+        return 20
+# Fin Premio_Simbolo
+
+
+# Función Calcula_Ganancia_Tragaperras
+# Retorna la ganancia neta
+def Calcula_Ganancia_Tragaperras(r1, r2, r3, apuesta):
+    if r1 == r2 and r2 == r3:
+        return apuesta * Premio_Simbolo(r1)
+    elif r1 == r2 or r1 == r3 or r2 == r3:
+        return 0
+    else:
+        return -apuesta
+# Fin Calcula_Ganancia_Tragaperras
+
+# Procedimiento Mostrar_Premios
+def Mostrar_Premios():
+    print("  Tres iguales:")
+    print("    CEREZA x5 | LIMON x8 | NARANJA x10")
+    print("    CAMPANA x15 | 7 x20")
+    print("  Dos iguales: recuperas la apuesta.")
+# Fin Mostrar_Premios
+
+# Función Jugar_Tirada_Tragaperras
+# Juega una tirada de la tragaperras
+# Parámetro formal saldo Saldo antes de la tirada
+# Retorna el saldo después de la tirada
+def Jugar_Tirada_Tragaperras(saldo):
+    print()
+    print(f"  Saldo: {saldo:.2f} €")
+    apuesta = Pedir_Apuesta(saldo)
+    r1 = Girar_Rodillo()
+    r2 = Girar_Rodillo()
+    r3 = Girar_Rodillo()
+    print()
+    print(LINEA_SIMPLE)
+    print(f"  | {r1:^8} | {r2:^8} | {r3:^8} |")
+    print(LINEA_SIMPLE)
+    ganancia = Calcula_Ganancia_Tragaperras(r1, r2, r3, apuesta)
+    if ganancia > 0:
+        print(f"¡PREMIO! Ganas {ganancia:.2f} €")
+    elif ganancia == 0:
+        print("Dos iguales. Recuperas tu apuesta.")
+    else:
+        print(f"Pierdes {-ganancia:.2f} €")
+    return saldo + ganancia
+# Fin Jugar_Tirada_Tragaperras
+
+
+# Función Tragaperras
+# Retorna el saldo al salir
+def Tragaperras(saldo):
+    print()
+    print(LINEA_DOBLE)
+    print(f"{'TRAGAPERRAS':^44}")
+    print(LINEA_DOBLE)
+    Mostrar_Premios()
+    seguir = "S"
+    while saldo >= 1 and seguir == "S":
+        saldo = Jugar_Tirada_Tragaperras(saldo)
+        if saldo >= 1:
+            seguir = input("\n¿Otra tirada? (S/N) : ").upper()
+    if saldo < 1:
+        print("\nTe has quedado sin saldo para apostar.")
+    return saldo
+# Fin Tragaperras
