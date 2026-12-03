@@ -540,3 +540,55 @@ def Calcula_Ganancia_Ruleta(tipo, eleccion, numero, apuesta):
     else:
         return -apuesta
 # Fin Calcula_Ganancia_Ruleta
+
+
+# Función Jugar_Tirada
+# Juega una tirada completa de ruleta
+# Parámetro formal saldo Saldo antes de la tirada
+# Retorna el saldo después de la tirada
+def Jugar_Tirada(saldo):
+    print()
+    print(f"  Saldo: {saldo:.2f} €")
+    Mostrar_Tipos_Ruleta()
+    tipo = Pedir_Numero("Tipo de apuesta", 1, 3)
+    if tipo == 1:
+        eleccion = Pedir_Numero("¿A qué número apuestas?", 0, 36)
+    elif tipo == 2:
+        eleccion = Pedir_Numero("1 = Rojo, 2 = Negro", 1, 2)
+    else:
+        eleccion = Pedir_Numero("1 = Par, 2 = Impar", 1, 2)
+    apuesta = Pedir_Apuesta(saldo)
+    numero = random.randint(0, 36)
+    print()
+    print(LINEA_SIMPLE)
+    print(f"  La bola cae en el {numero} ({Color_Numero(numero)})")
+    print(LINEA_SIMPLE)
+    ganancia = Calcula_Ganancia_Ruleta(tipo, eleccion, numero, apuesta)
+    if ganancia > 0:
+        print(f"¡Ganas {ganancia:.2f} €!")
+    else:
+        print(f"Pierdes {-ganancia:.2f} €")
+    return saldo + ganancia
+# Fin Jugar_Tirada
+
+
+# Función Ruleta
+# Juego principal de ruleta (varias tiradas)
+# Parámetro formal saldo Saldo al entrar a la mesa
+# Retorna el saldo al salir de la mesa
+def Ruleta(saldo):
+    print()
+    print(LINEA_DOBLE)
+    print(f"{'RULETA':^44}")
+    print(LINEA_DOBLE)
+    print("  Ruleta europea con números del 0 al 36.")
+    print("  Si sale el 0, pierden el color y el par/impar.")
+    seguir = "S"
+    while saldo >= 1 and seguir == "S":
+        saldo = Jugar_Tirada(saldo)
+        if saldo >= 1:
+            seguir = input("\n¿Otra tirada? (S/N) : ").upper()
+    if saldo < 1:
+        print("\nTe has quedado sin saldo para apostar.")
+    return saldo
+# Fin Ruleta
