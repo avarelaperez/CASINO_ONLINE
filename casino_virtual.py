@@ -24,6 +24,13 @@ OBJETIVO = 21           # Valor máximo permitido en una mano
 PLANTE_CRUPIER = 17     # El crupier pide carta mientras tenga menos de 17
 PAGO_BLACKJACK = 1.5    # El blackjack natural paga 3 a 2
 
+# Constantes de la Tragaperras
+SIMBOLOS = ["CEREZA", "LIMON", "NARANJA", "CAMPANA", "7"]
+
+# Constantes de la Ruleta
+ROJOS = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]
+PAGO_NUMERO = 35        # Acertar el número paga 35 a 1
+
 # Variables
 nombre = ""
 saldo = SALDO_INICIAL
@@ -336,41 +343,9 @@ def Blackjack(saldo):
 # Fin Blackjack
 
 
-# ============================================================
-# OTROS JUEGOS (pendientes)
-# ============================================================
-
-# Función Ruleta
-def Ruleta(saldo):
-    print()
-    print("Ruleta: próximamente...")
-    return saldo
-# Fin Ruleta
 
 
-# Función Tragaperras
-def Tragaperras(saldo):
-    print()
-    print("Tragaperras: próximamente...")
-    return saldo
-# Fin Tragaperras
 
-
-# Norma 3
-# Inicio
-Mostrar_Bienvenida()
-nombre = Pedir_Nombre()
-while opcion != 0:
-    Mostrar_Lobby(nombre, saldo)
-    opcion = Ingresa_Opcion()
-    if opcion == 1:
-        saldo = Blackjack(saldo)
-    if opcion == 2:
-        saldo = Ruleta(saldo)
-    if opcion == 3:
-        saldo = Tragaperras(saldo)
-Mostrar_Despedida(nombre, saldo)
-# Fin
 
 # ============================================================
 # TRAGAPERRAS
@@ -592,3 +567,19 @@ def Ruleta(saldo):
         print("\nTe has quedado sin saldo para apostar.")
     return saldo
 # Fin Ruleta
+
+# Norma 3
+# Inicio
+Mostrar_Bienvenida()
+nombre = Pedir_Nombre()
+while opcion != 0:
+    Mostrar_Lobby(nombre, saldo)
+    opcion = Ingresa_Opcion()
+    if opcion == 1:
+        saldo = Blackjack(saldo)
+    if opcion == 2:
+        saldo = Ruleta(saldo)
+    if opcion == 3:
+        saldo = Tragaperras(saldo)
+Mostrar_Despedida(nombre, saldo)
+# Fin
