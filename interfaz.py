@@ -22,6 +22,10 @@ COLOR_BOTON = "#F2C14E"           # Dorado
 FUENTE_TITULO = ("Arial", 22, "bold")
 FUENTE_NORMAL = ("Arial", 13)
 FUENTE_GRANDE = ("Arial", 18, "bold")
+ANCHO_CARTA = 70        # Tamaño de las cartas dibujadas, en píxeles
+ALTO_CARTA = 100
+COLOR_SIMBOLO = {"CEREZA": "#C0392B", "LIMON": "#D4AC0D", "NARANJA": "#E67E22",
+                 "CAMPANA": "#B7950B", "7": "#1F3A93"}   # Color del texto de cada símbolo
 
 # Variables
 nombre = ""
@@ -64,13 +68,42 @@ def Crear_Texto(texto, fuente=FUENTE_NORMAL):
 # Crea un botón que ejecuta una función al pulsarlo
 # Parámetro formal texto Texto del botón
 # Parámetro formal funcion Función que se ejecuta al pulsarlo
+# Parámetro formal fila Si se indica, el botón se coloca en esa fila (a la izquierda)
 # Retorna el botón
-def Crear_Boton(texto, funcion):
-    boton = tk.Button(ventana, text=texto, font=FUENTE_NORMAL, width=20,
-                      bg=COLOR_BOTON, command=funcion)
-    boton.pack(pady=4)
+def Crear_Boton(texto, funcion, fila=None):
+    if fila is None:
+        boton = tk.Button(ventana, text=texto, font=FUENTE_NORMAL, width=20,
+                          bg=COLOR_BOTON, command=funcion)
+        boton.pack(pady=4)
+    else:
+        boton = tk.Button(fila, text=texto, font=FUENTE_NORMAL, width=14,
+                          bg=COLOR_BOTON, command=funcion)
+        boton.pack(side="left", padx=6)
     return boton
 # Fin Crear_Boton
+
+
+# Función Crear_Fila
+# Crea una fila vacía para colocar varios botones uno al lado del otro
+# Retorna la fila
+def Crear_Fila():
+    fila = tk.Frame(ventana, bg=COLOR_FONDO)
+    fila.pack(pady=6)
+    return fila
+# Fin Crear_Fila
+
+
+# Función Crear_Lienzo
+# Crea un lienzo (Canvas) donde se pueden dibujar rectángulos, círculos y texto
+# Parámetro formal ancho Ancho en píxeles
+# Parámetro formal alto Alto en píxeles
+# Retorna el lienzo
+def Crear_Lienzo(ancho, alto):
+    lienzo = tk.Canvas(ventana, width=ancho, height=alto, bg=COLOR_FONDO,
+                       highlightthickness=0)
+    lienzo.pack(pady=4)
+    return lienzo
+# Fin Crear_Lienzo
 
 
 # Función Crear_Casilla
@@ -180,13 +213,29 @@ def Pantalla_Tragaperras():
     Crear_Texto("Tres iguales: CEREZA x5 | LIMON x8 | NARANJA x10 | CAMPANA x15 | 7 x20")
     Crear_Texto("Dos iguales: recuperas la apuesta.")
     elementos["saldo"] = Crear_Texto(f"Saldo: {saldo:.2f} €", FUENTE_GRANDE)
-    elementos["rodillos"] = Crear_Texto("|   ?   |   ?   |   ?   |", FUENTE_GRANDE)
+    elementos["rodillos"] = Crear_Lienzo(480, 120)
+    Dibujar_Rodillos("?", "?", "?")
     elementos["apuesta"] = Crear_Casilla("¿Cuánto apuestas?")
     elementos["jugar"] = Crear_Boton("Girar", Girar_Tragaperras)
     elementos["mensaje"] = Crear_Texto("")
     Crear_Boton("Volver al lobby", Pantalla_Lobby)
     Actualizar_Saldo(elementos["jugar"])
 # Fin Pantalla_Tragaperras
+
+
+# Procedimiento Dibujar_Rodillos
+# Dibuja las tres ventanas de la máquina con su símbolo
+# Parámetro formal r1, r2, r3 Símbolo de cada rodillo ("?" si aún no se ha girado)
+def Dibujar_Rodillos(r1, r2, r3):
+    lienzo = elementos["rodillos"]
+    lienzo.delete("all")          # Borra el dibujo anterior
+    x = 10
+    for simbolo in [r1, r2, r3]:
+        lienzo.create_rectangle(x, 10, x + 140, 110, fill="white", outline=COLOR_BOTON, width=4)
+        color = COLOR_SIMBOLO.get(simbolo, "gray")
+        lienzo.create_text(x + 70, 60, text=simbolo, font=("Arial", 16, "bold"), fill=color)
+        x = x + 160
+# Fin Dibujar_Rodillos
 
 
 # Procedimiento Girar_Tragaperras
@@ -199,7 +248,7 @@ def Girar_Tragaperras():
     r1 = bc.Girar_Rodillo()
     r2 = bc.Girar_Rodillo()
     r3 = bc.Girar_Rodillo()
-    elementos["rodillos"].config(text=f"| {r1} | {r2} | {r3} |")
+    Dibujar_Rodillos(r1, r2, r3)
     ganancia = bc.Calcula_Ganancia_Tragaperras(r1, r2, r3, apuesta)
     saldo = saldo + ganancia
     if ganancia > 0:
@@ -233,11 +282,24 @@ def Pantalla_Ruleta():
     elementos["numero"] = Crear_Casilla("Número (solo si apuestas a NUMERO, de 0 a 36)")
     elementos["apuesta"] = Crear_Casilla("¿Cuánto apuestas?")
     elementos["jugar"] = Crear_Boton("Girar la ruleta", Girar_Ruleta)
-    elementos["bola"] = Crear_Texto("", FUENTE_GRANDE)
+    elementos["bola"] = Crear_Lienzo(120, 120)
     elementos["mensaje"] = Crear_Texto("")
     Crear_Boton("Volver al lobby", Pantalla_Lobby)
     Actualizar_Saldo(elementos["jugar"])
 # Fin Pantalla_Ruleta
+
+
+# Procedimiento Dibujar_Bola
+# Dibuja un círculo del color del número en el que ha caído la bola
+# Parámetro formal numero Número entre 0 y 36
+def Dibujar_Bola(numero):
+    colores = {"ROJO": "#C0392B", "NEGRO": "black", "VERDE": "#1E8449"}
+    lienzo = elementos["bola"]
+    lienzo.delete("all")
+    lienzo.create_oval(10, 10, 110, 110, fill=colores[bc.Color_Numero(numero)],
+                       outline=COLOR_BOTON, width=4)
+    lienzo.create_text(60, 60, text=str(numero), font=("Arial", 32, "bold"), fill="white")
+# Fin Dibujar_Bola
 
 
 # Procedimiento Girar_Ruleta
@@ -265,7 +327,7 @@ def Girar_Ruleta():
     if apuesta == 0:
         return
     numero = random.randint(0, 36)
-    elementos["bola"].config(text=f"La bola cae en el {numero} ({bc.Color_Numero(numero)})")
+    Dibujar_Bola(numero)
     ganancia = bc.Calcula_Ganancia_Ruleta(tipo, eleccion, numero, apuesta)
     saldo = saldo + ganancia
     if ganancia > 0:
@@ -280,24 +342,60 @@ def Girar_Ruleta():
 # BLACKJACK
 # ============================================================
 
-# Función Texto_Mano
-# Hace lo mismo que Mostrar_Mano, pero devuelve el texto en vez de imprimirlo
+# Procedimiento Dibujar_Carta
+# Dibuja una carta en un lienzo: rectángulo blanco con el número y el palo
+# Parámetro formal lienzo Lienzo donde se dibuja
+# Parámetro formal x Posición horizontal de la carta
+# Parámetro formal carta Texto de la carta (ejemplo "K♥")
+# Parámetro formal oculta Si es True se dibuja boca abajo
+def Dibujar_Carta(lienzo, x, carta, oculta):
+    if oculta:
+        lienzo.create_rectangle(x, 5, x + ANCHO_CARTA, 5 + ALTO_CARTA,
+                                fill="#1F3A93", outline="white", width=2)
+        lienzo.create_text(x + ANCHO_CARTA / 2, 5 + ALTO_CARTA / 2, text="?",
+                           font=("Arial", 26, "bold"), fill="white")
+    else:
+        rango = carta[:-1]       # Igual que en Valor_Carta: todo menos el palo
+        palo = carta[-1]
+        if palo in ("♥", "♦"):
+            color = "#C0392B"    # Corazones y diamantes en rojo
+        else:
+            color = "black"
+        lienzo.create_rectangle(x, 5, x + ANCHO_CARTA, 5 + ALTO_CARTA,
+                                fill="white", outline="gray", width=2)
+        lienzo.create_text(x + 14, 20, text=rango, font=("Arial", 13, "bold"), fill=color)
+        lienzo.create_text(x + ANCHO_CARTA / 2, 5 + ALTO_CARTA / 2, text=palo,
+                           font=("Arial", 30), fill=color)
+# Fin Dibujar_Carta
+
+
+# Procedimiento Dibujar_Mano
+# Dibuja todas las cartas de una mano, una al lado de otra
+# Parámetro formal lienzo Lienzo donde se dibuja
 # Parámetro formal mano Lista de cartas
-# Parámetro formal ocultar Si es True se oculta la segunda carta
-# Retorna el texto de la mano
-def Texto_Mano(mano, ocultar=False):
-    if ocultar:
-        return f"{mano[0]}  [?]"
-    return f"{'  '.join(mano)}   (suma {bc.Valor_Mano(mano)})"
-# Fin Texto_Mano
+# Parámetro formal ocultar Si es True la segunda carta va boca abajo
+def Dibujar_Mano(lienzo, mano, ocultar):
+    lienzo.delete("all")
+    # Para centrar las cartas: (ancho del lienzo - ancho de todas las cartas) / 2
+    ancho_cartas = len(mano) * (ANCHO_CARTA + 10) - 10
+    x = (int(lienzo.cget("width")) - ancho_cartas) / 2
+    for i in range(len(mano)):
+        Dibujar_Carta(lienzo, x, mano[i], ocultar and i == 1)
+        x = x + ANCHO_CARTA + 10
+# Fin Dibujar_Mano
 
 
 # Procedimiento Mostrar_Manos
-# Escribe en la pantalla las cartas del crupier y del jugador
+# Dibuja las cartas del crupier y del jugador y escribe sus sumas
 # Parámetro formal ocultar Si es True se oculta la segunda carta del crupier
 def Mostrar_Manos(ocultar):
-    elementos["crupier"].config(text="Crupier: " + Texto_Mano(crupier, ocultar))
-    elementos["jugador"].config(text="Jugador: " + Texto_Mano(jugador))
+    if ocultar:
+        elementos["titulo_crupier"].config(text="Crupier")
+    else:
+        elementos["titulo_crupier"].config(text=f"Crupier (suma {bc.Valor_Mano(crupier)})")
+    elementos["titulo_jugador"].config(text=f"Jugador (suma {bc.Valor_Mano(jugador)})")
+    Dibujar_Mano(elementos["crupier"], crupier, ocultar)
+    Dibujar_Mano(elementos["jugador"], jugador, False)
 # Fin Mostrar_Manos
 
 
@@ -307,12 +405,15 @@ def Pantalla_Blackjack():
     Crear_Texto("BLACKJACK", FUENTE_TITULO)
     Crear_Texto("Acércate a 21 sin pasarte. El blackjack paga 3 a 2. El crupier se planta con 17.")
     elementos["saldo"] = Crear_Texto(f"Saldo: {saldo:.2f} €", FUENTE_GRANDE)
-    elementos["crupier"] = Crear_Texto("Crupier: ", FUENTE_GRANDE)
-    elementos["jugador"] = Crear_Texto("Jugador: ", FUENTE_GRANDE)
+    elementos["titulo_crupier"] = Crear_Texto("Crupier")
+    elementos["crupier"] = Crear_Lienzo(720, 110)
+    elementos["titulo_jugador"] = Crear_Texto("Jugador")
+    elementos["jugador"] = Crear_Lienzo(720, 110)
     elementos["apuesta"] = Crear_Casilla("¿Cuánto apuestas?")
-    elementos["jugar"] = Crear_Boton("Repartir", Repartir)
-    elementos["pedir"] = Crear_Boton("Pedir carta", Pedir_Carta)
-    elementos["plantarse"] = Crear_Boton("Plantarse", Plantarse)
+    fila = Crear_Fila()
+    elementos["jugar"] = Crear_Boton("Repartir", Repartir, fila)
+    elementos["pedir"] = Crear_Boton("Pedir carta", Pedir_Carta, fila)
+    elementos["plantarse"] = Crear_Boton("Plantarse", Plantarse, fila)
     elementos["mensaje"] = Crear_Texto("")
     elementos["volver"] = Crear_Boton("Volver al lobby", Pantalla_Lobby)
     elementos["pedir"].config(state="disabled")
@@ -396,7 +497,7 @@ def Terminar_Ronda():
 # Inicio
 ventana = tk.Tk()
 ventana.title(bc.NOMBRE_CASINO)
-ventana.geometry("820x640")
+ventana.geometry("900x760")
 ventana.configure(bg=COLOR_FONDO)
 Pantalla_Inicio()
 ventana.mainloop()     # Espera a que el usuario pulse botones
