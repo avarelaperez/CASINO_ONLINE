@@ -2,7 +2,6 @@
 # Programa casino_virtual
 # Casino virtual con tres juegos: Blackjack, Ruleta y Tragaperras
 # Realizado por: Gonzalo Jaspe, Gonzalo Iglesias, Mateo Rocha, Pablo García y Álvaro Varela
-# Código de uso académico
 # Fecha: 2026/11/04
 
 # Norma 2
