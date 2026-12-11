@@ -3,7 +3,6 @@
 # Constantes, funciones y procedimientos del Casino Virtual
 # (Blackjack, Ruleta y Tragaperras). La usa el programa principal casino_virtual.py
 # Realizado por: Gonzalo Jaspe, Gonzalo Iglesias, Mateo Rocha, Pablo García y Álvaro Varela
-# Código de uso académico
 # Fecha: 2026/11/04
 
 # Norma 2
